@@ -134,7 +134,7 @@ const App: React.FC = () => {
       {/* Top bar: brand + address + look */}
       <header className="flex flex-wrap items-center gap-2 px-3 py-2" style={{ background: "var(--panel)" }}>
         <span className="text-lg font-bold tracking-tight">
-          Banjir<span style={{ color: "var(--accent)" }}>3D</span>
+          Banjir<span style={{ color: "var(--accent)" }}>Flow</span>
         </span>
         <select
           value={state.pin}

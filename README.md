@@ -1,4 +1,4 @@
-# Banjir3D — Klang Valley Flood Simulator
+# BanjirFlow — Klang Valley Flood Simulator
 
 Hyper-local 3D monsoon flood & doorstep breach simulator for Malaysian households. Pick your address, drag the water-rise slider, see exactly when water breaches **your** doorstep — and get the exact defence plan: barrier spec, sandbag BOM, appliance lift checklist, and evacuation route to the nearest PPS.
 
@@ -7,9 +7,9 @@ Built for the **ILMUcode Jom Bina** hackathon (ATOX × TAMAPUSC Malaysia AI Hack
 ## Quick start
 
 ```bash
-cd banjir3d
+cd banjirflow
 npm install
-npm run dev        # http://localhost:5174
+npm run dev        # http://localhost:5173
 npm run build      # tsc --noEmit + vite build → dist/
 ```
 

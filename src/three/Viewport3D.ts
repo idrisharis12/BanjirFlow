@@ -1,4 +1,4 @@
-// Three.js scene manager for Banjir3D — imperative core with a small API so
+// Three.js scene manager for BanjirFlow — imperative core with a small API so
 // React stays thin (same pattern that worked for Pasang3D's ExplodedViewer).
 
 import * as THREE from "three";

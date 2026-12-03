@@ -1,4 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rootDirectory": "banjir3d"
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
