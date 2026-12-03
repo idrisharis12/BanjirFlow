@@ -1,0 +1,10 @@
+{
+  "name": "Banjir3D — Klang Valley Flood Simulator",
+  "short_name": "Banjir3D",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f1a2b",
+  "theme_color": "#0f1a2b",
+  "description": "Hyper-local 3D flood & doorstep breach simulator for the Klang Valley.",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
