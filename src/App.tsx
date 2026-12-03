@@ -10,6 +10,7 @@ import {
   type Place,
 } from "./data/places";
 import { fetchOpenMeteo, rainToWaterLevel, type HourlyRain } from "./lib/weather";
+import { FridgeSheet } from "./components/FridgeSheet";
 import { elevationAt, waterDepthAt } from "./terrain/heightfield";
 
 type Look = "tactical" | "hacker" | "paper";
@@ -118,10 +119,10 @@ const App: React.FC = () => {
   const tide = kingTideMultiplier(new Date());
   const replay = REPLAYS.find((r) => r.id === replayId) ?? null;
 
-  const scenarioPeak = useMemo(() => {
-    const profile = replay ? replay.rainMmHr : rain?.mm.slice(0, 24) ?? null;
+  const scenario = useMemo(() => {
+    const profile = replay ? replay.rainMmHr : rain?.mm.slice(0, 72) ?? null;
     if (!profile) return null;
-    return rainToWaterLevel(profile, place.elevation, tide);
+    return rainToWaterLevel(profile, place, tide);
   }, [replay, rain, place, tide]);
 
   const handleShare = () => {
@@ -270,8 +271,8 @@ const App: React.FC = () => {
           depth={depth}
           water={state.water}
           profile={viewportRef.current?.elevationProfile(place) ?? []}
-          scenarioPeak={scenarioPeak?.peak ?? null}
-          hoursToPeak={scenarioPeak?.hoursToPeak ?? null}
+          scenarioPeak={scenario?.peak ?? null}
+          hoursToPeak={scenario?.hoursToPeak ?? null}
           onShare={handleShare}
         />
       </div>
@@ -313,6 +314,7 @@ const DoorstepCard: React.FC<{
   hoursToPeak: number | null;
   onShare: () => void;
 }> = ({ place, depth, water, profile, scenarioPeak, hoursToPeak, onShare }) => {
+  const [showPrint, setShowPrint] = useState(false);
   const breached = depth > place.doorstep;
   // Barrier spec: stop the CURRENT slider level + 20cm freeboard
   const barrier = Math.max(0, water + 0.2);
@@ -326,10 +328,25 @@ const DoorstepCard: React.FC<{
     >
       <div className="flex items-baseline justify-between">
         <b>{place.name}</b>
-        <button onClick={onShare} className="rounded px-2 py-0.5 text-xs" style={{ background: "var(--accent)", color: "#0f1a2b" }}>
-          Copy share link
-        </button>
+        <span className="flex gap-1">
+          <button onClick={onShare} className="rounded px-2 py-0.5 text-xs" style={{ background: "var(--accent)", color: "#0f1a2b" }}>
+            Copy share link
+          </button>
+          <button
+            onClick={() => {
+              setShowPrint(true);
+              // render then open the print dialog for the A4 sheet only
+              setTimeout(() => window.print(), 50);
+            }}
+            className="rounded px-2 py-0.5 text-xs"
+            style={{ background: "var(--panel)", color: "var(--text)" }}
+            title="Print A4 fridge emergency sheet"
+          >
+            Print A4
+          </button>
+        </span>
       </div>
+      {showPrint && <FridgeSheet place={place} water={water} depth={depth} />}
       <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
         <span>Elevation: {place.elevation.toFixed(1)} m MSL</span>
         <span>Doorstep: +{place.doorstep.toFixed(2)} m</span>
